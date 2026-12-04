@@ -1,10 +1,12 @@
 # ThePremArchive
 
-Sistema de recolección e indexación de noticias y documentos sobre la Premier League.
+Sistema de recolección, indexación y búsqueda de noticias y documentos sobre la Premier League.
 
 > **Documentación formal del proyecto**
+>
 > - **Proyecto 1 – Arañadores:** [`documentacion/01_crawler/documentacion_crawler.md`](documentacion/01_crawler/documentacion_crawler.md)
 > - **Proyecto 2 – Indexadores:** [`documentacion/02_indexador/documentacion_indexador.md`](documentacion/02_indexador/documentacion_indexador.md)
+> - **Proyecto 3 – Búsqueda y evaluación:** [`documentacion/03_busqueda/documentacion_busqueda.md`](documentacion/03_busqueda/documentacion_busqueda.md)
 
 Este archivo reúne únicamente las instrucciones rápidas para instalar y ejecutar el código.
 
@@ -23,26 +25,34 @@ Este archivo reúne únicamente las instrucciones rápidas para instalar y ejecu
 | [`indexacion/herramientas/`](indexacion/herramientas/) | Scripts para construir índices en lote, verificar equivalencia y sacar estadísticas. |
 | `repo/` y `data/crawl.db` | Colección de texto plano descargado (`.txt`) y base de datos de metadatos. |
 | `indices/` | Índices generados y sus archivos de métricas (`*.stats.json`). |
-| [`interfaz/`](interfaz/) | Interfaz web del Proyecto 3 (React + Vite): búsqueda, evaluación y métricas. Ver su [README](interfaz/README.md) y el [contrato de la API](interfaz/API.md). |
+| [`web_app/`](web_app/) | Aplicación web del Proyecto 3 (Flask): sirve la interfaz compilada (`web_app/ui/`) y la API de búsqueda, evaluación y métricas. |
+| [`interfaz/`](interfaz/) | Código fuente de la interfaz (React + Vite). Ver su [README](interfaz/README.md) y el [contrato de la API](interfaz/API.md). |
 
 ---
 
 ## Requisitos e instalación
 
-1. **Python** (desde la raíz del repositorio):
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **Java 17+ y Maven** (solo para el indexador con Apache Lucene):
-   ```bash
-   cd indexacion/indexador_lucene && mvn -q package
-   ```
-   Esto genera `indexacion/indexador_lucene/target/indexador-lucene.jar`.
-3. **Node.js 18+** (solo para la interfaz web):
-   ```bash
-   cd interfaz && npm install && npm run dev
-   ```
-   Abre `http://localhost:5173`. Mientras no exista el servidor de búsqueda, usa los resultados guardados de la entrega 2.
+**1. Python** (desde la raíz del repositorio):
+
+```bash
+pip install -r requirements.txt
+```
+
+**2. Java 17+ y Maven** (solo para el indexador con Apache Lucene y la aplicación web):
+
+```bash
+cd indexacion/indexador_lucene && mvn -q package
+```
+
+Esto genera `indexacion/indexador_lucene/target/indexador-lucene.jar`.
+
+**3. Node.js 18+** (solo para modificar la interfaz; la versión compilada ya está en `web_app/ui/`):
+
+```bash
+cd interfaz && npm install
+npm run dev        # desarrollo en http://localhost:5173
+npm run publicar   # compila la interfaz dentro de web_app/ui/
+```
 
 ---
 
@@ -66,8 +76,9 @@ python -m indexacion.indexador_manual buscar --config indexacion/config/politica
 *En Git Bash de Windows, si no tiene `hexdump`, puede usar `xxd indices/manual_A.idx | head -20`.*
 
 **Notas de ejecución:**
+
 - Los índices completos se guardan en `indices/manual_X.idx` (junto con `manual_X.idx.stats.json`).
-- Si el proceso se interrumpe, vuelve a correr el mismo comando para retomar desde `indices/manual_X.idx.tmp/`. Usa `--desde-cero` para reiniciar o `-p N` para ajustar el número de procesos.
+- Si el proceso se interrumpe, vuelva a correr el mismo comando para retomar desde `indices/manual_X.idx.tmp/`. Use `--desde-cero` para reiniciar o `-p N` para ajustar el número de procesos.
 
 ---
 
@@ -140,10 +151,33 @@ scrapy crawl premierleague -s CLOSESPIDER_TIMEOUT=60 -s CLOSESPIDER_ITEMCOUNT=10
 
 ---
 
+## 5. Aplicación web (Proyecto 3)
+
+Requiere el JAR de Lucene compilado y el índice de la política C (ver secciones 1 y 2). Desde la raíz del repositorio:
+
+```bash
+python -m web_app              # modo público: Lucene con la política C
+python -m web_app --dev        # modo de laboratorio: los dos indexadores, las seis políticas y los puntajes
+```
+
+Abra `http://localhost:8000`. El comando inicia también el servicio de Lucene (puerto 8081, solo local). La primera vez prepara las fechas de publicación (`web_app/datos/fechas.bin`, unos segundos).
+
+Otras opciones:
+
+```bash
+python -m web_app --sin-lucene     # sin Java: busca con el índice propio
+python -m web_app --puerto 8080    # otro puerto para la web
+python -m web_app.preparar_fechas  # regenerar las fechas tras un nuevo arañado
+```
+
+Los juicios y las búsquedas se guardan en `web_app/datos/uso.db` (no se sube al repositorio). Desde la misma máquina se pueden descargar en CSV: `http://localhost:8000/api/export/judgments.csv` y `.../searches.csv`.
+
+---
+
 ## Exportar documentación a PDF
 
 Requiere `pip install markdown` y Edge o Chrome instalados. Ejecutar desde la raíz cada vez que se modifique un `.md`:
 
 ```bash
-python documentacion/exportar_pdf.py documentacion/02_indexador/documentacion_indexador.md
+python documentacion/exportar_pdf.py documentacion/03_busqueda/documentacion_busqueda.md
 ```
