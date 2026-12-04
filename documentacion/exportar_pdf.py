@@ -40,7 +40,7 @@ th, td { border: 1px solid #c9d3de; padding: 4px 7px; vertical-align: top; }
 th { background: #eaf0f6; }
 tr { page-break-inside: avoid; }
 code { font-family: Consolas, 'Courier New', monospace; font-size: .9em; background: #f1f3f5; padding: 0 3px; border-radius: 3px; }
-pre { background: #f1f3f5; padding: 8px 10px; border-radius: 4px; font-size: .8em; line-height: 1.35; overflow-x: auto; page-break-inside: avoid; }
+pre { background: #f1f3f5; padding: 8px 10px; border-radius: 4px; font-size: .8em; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; page-break-inside: avoid; }
 pre code { background: none; padding: 0; }
 em { color: #333; }
 .portada, .portada p { text-align: center; }

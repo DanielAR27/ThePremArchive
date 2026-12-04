@@ -17,7 +17,7 @@ II Semestre, 2026
 Daniel de Jesús Alemán Ruiz – 2023051957  
 Sebastián Rodríguez Sánchez – 2023074446
 
-**Fecha de entrega:** Noviembre, 2026
+**Fecha de entrega:** Diciembre, 2026
 
 </div>
 
