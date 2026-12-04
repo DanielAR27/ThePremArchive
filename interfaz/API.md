@@ -1,6 +1,6 @@
 # Contrato de la API (borrador para el servidor de búsqueda)
 
-La interfaz (`interfaz/`) habla con el servidor de búsqueda solo por HTTP + JSON. Mientras el servidor no exista, usa un adaptador de prueba (`src/api/mock.js`) que responde con los resultados reales de la entrega 2 y guarda los juicios en el navegador.
+La interfaz (`interfaz/`) habla con el servidor de búsqueda solo por HTTP + JSON. El servidor está en `web_app/`. Para desarrollar sin él (`npm run dev`), la interfaz usa un adaptador de prueba (`src/api/mock.js`) que responde con los resultados reales de la entrega 2 y guarda los juicios en el navegador.
 
 - **Conexión:** en desarrollo, Vite redirige `/api/*` a `http://localhost:8000` (se cambia en `vite.config.js`). Para usar el servidor real: `VITE_API=real npm run dev`.
 - **Producción:** `npm run build` genera `interfaz/dist/`. El servidor puede servir esa carpeta como archivos estáticos en `/` y la API en `/api`.

@@ -14,7 +14,7 @@ npm run build               # genera dist/ para que el servidor la sirva
 
 ## Datos de prueba
 
-Mientras el servidor no exista, `src/api/mock.js` responde con los resultados reales de la entrega 2: el top 10 de cada motor y política para las 12 consultas de prueba, y los 427 juicios del pool. Los juicios nuevos se guardan en el navegador (`localStorage`). En el encabezado aparece la etiqueta **Demo data** para que quede claro.
+Sin el servidor (`npm run dev`), `src/api/mock.js` responde con los resultados reales de la entrega 2: el top 10 de cada motor y política para las 12 consultas de prueba, y los 427 juicios del pool. Los juicios nuevos se guardan en el navegador (`localStorage`). En el encabezado aparece la etiqueta **Demo data** para que quede claro.
 
 Para regenerar los datos si cambian los resultados de la entrega 2:
 
